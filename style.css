@@ -1,0 +1,415 @@
+
+/* General layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #202126;
+    color: white;
+}
+
+header, footer {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    background-color: rgba(20, 20, 20, 0.35);
+    color: white;
+}
+
+header {
+    top: 0;
+}
+
+footer {
+    bottom: 0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+}
+
+#progress {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#skipButton {
+    border: none;
+    background: none;
+    color: white;
+    text-decoration: underline;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Scene layout */
+
+.scene {
+    display: none;
+    min-height: 100vh;
+    padding: 115px 25px 100px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+}
+
+.scene.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.2s ease;
+}
+
+.content {
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Typography */
+
+h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: 90px;
+    margin: 20px 0;
+    letter-spacing: -3px;
+}
+
+h2 {
+    font-size: 52px;
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.chapter {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.subtitle {
+    font-style: italic;
+    font-size: 20px;
+    margin-bottom: 45px;
+}
+
+.hint {
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+/* Background images */
+
+#scene1 {
+    background-image:
+        linear-gradient(rgba(20, 22, 28, 0.55),
+        rgba(20, 22, 28, 0.75)),
+        url("images/thought.jpg");
+}
+
+#scene2 {
+    background-image:
+        linear-gradient(rgba(35, 27, 43, 0.80),
+        rgba(35, 27, 43, 0.88)),
+        url("images/overthinking.jpg");
+}
+
+#scene3 {
+    background-image:
+        linear-gradient(rgba(70, 22, 30, 0.72),
+        rgba(40, 18, 24, 0.85)),
+        url("images/control.jpg");
+}
+
+#scene4 {
+    background-image:
+        linear-gradient(rgba(214, 231, 240, 0.80),
+        rgba(214, 231, 240, 0.85)),
+        url("images/breathe.jpg");
+    color: #294653;
+}
+
+#scene5 {
+    background-image:
+        linear-gradient(rgba(222, 235, 226, 0.85),
+        rgba(222, 235, 226, 0.90)),
+        url("images/letgo.jpg");
+    color: #344c40;
+}
+
+#scene6 {
+    background-image:
+        linear-gradient(rgba(24, 42, 26, 0.25),
+        rgba(24, 42, 26, 0.55)),
+        url("images/peace.jpg");
+}
+
+/* Buttons */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.main-button {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 30px;
+    padding: 13px 26px;
+    font-size: 14px;
+    margin: 10px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.main-button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.04);
+}
+
+button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 5px;
+}
+
+/* Scene 1: The Thought */
+
+.thought-circle {
+    display: block;
+    width: 65px;
+    height: 65px;
+    margin: 35px auto 20px;
+    border: 1px solid white;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+    transition: transform 0.4s;
+}
+
+.thought-circle:hover {
+    transform: scale(1.2);
+}
+
+/* Scene 2: Overthinking */
+
+#thoughts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    min-height: 60px;
+    margin: 25px auto;
+}
+
+.thought {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 15px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Scene 3: Control */
+
+#controlArea {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 210px;
+    margin: 20px auto;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+#controlButton {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    max-width: 90%;
+    white-space: nowrap;
+    transition: top 0.4s, left 0.4s;
+}
+
+#controlButton:hover {
+    transform: translateX(-50%);
+}
+
+/* Scene 4: Breathe */
+
+.breath-circle {
+    display: block;
+    width: 125px;
+    height: 125px;
+    margin: 55px auto;
+    border-radius: 50%;
+    border: 1px solid #7c9eae;
+    background-color: #a9c7d6;
+    color: #294653;
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+.breathing {
+    animation: breathe 8s ease-in-out infinite;
+}
+
+/* Scene 5: Letting Go */
+
+#worries {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.worry {
+    padding: 20px 12px;
+    min-height: 75px;
+    border: 1px solid #a1b5a6;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: #344c40;
+    font-size: 15px;
+    border-radius: 5px;
+    transition: opacity 0.7s, background-color 0.4s,
+        transform 0.7s;
+}
+
+.worry:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.released {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+
+.keep {
+    background-color: #b9cebe;
+    border-color: #72917b;
+}
+
+#releaseMessage {
+    min-height: 55px;
+}
+
+/* Scene 6: Here and Now */
+
+.final-quote {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-style: italic;
+    margin: 30px auto;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 58px;
+        letter-spacing: -2px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .scene {
+        padding: 95px 20px 85px;
+    }
+
+    header, footer {
+        padding: 18px 5%;
+    }
+
+    .chapter {
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
+    #worries {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .worry {
+        min-height: 45px;
+        padding: 12px;
+    }
+
+    .thought {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    .final-quote {
+        font-size: 21px;
+    }
+}
+
+/* Reduce motion when preferred */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

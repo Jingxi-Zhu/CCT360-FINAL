@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let It Go</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <span class="logo">let it go.</span>
+        <span id="progress">01 / 06</span>
+    </header>
+
+    <!-- Scene 1: The Thought -->
+    <section id="scene1" class="scene active">
+        <div class="content">
+            <p class="chapter">01 — THE THOUGHT</p>
+            <h1>Let It Go.</h1>
+            <p class="subtitle">An interactive journey through anxiety.</p>
+            <p>Sometimes, it all begins with a single thought.</p>
+
+            <button id="begin" class="thought-circle"
+                aria-label="Begin the experience"></button>
+
+            <p class="hint">Touch the thought to begin.</p>
+        </div>
+    </section>
+
+    <!-- Scene 2: Overthinking -->
+    <section id="scene2" class="scene">
+        <div class="content">
+            <p class="chapter">02 — OVERTHINKING</p>
+            <h2>What if?</h2>
+            <p>One thought leads to another.</p>
+
+            <button id="whatIf" class="main-button">
+                What if something goes wrong?
+            </button>
+
+            <div id="thoughts" aria-live="polite"></div>
+
+            <p id="thoughtMessage" class="hint">
+                Explore the thought.
+            </p>
+
+            <button id="next2" class="main-button hidden">
+                Can I control it?
+            </button>
+        </div>
+    </section>
+
+    <!-- Scene 3: Control -->
+    <section id="scene3" class="scene">
+        <div class="content">
+            <p class="chapter">03 — CONTROL</p>
+            <h2>Can you control everything?</h2>
+            <p>Sometimes, the harder we try, the further it moves away.</p>
+
+            <div id="controlArea">
+                <button id="controlButton" class="main-button">
+                    Control everything
+                </button>
+            </div>
+
+            <p id="controlMessage" class="hint">
+                Try to take control.
+            </p>
+
+            <button id="next3" class="main-button">
+                Maybe I don't have to.
+            </button>
+        </div>
+    </section>
+
+    <!-- Scene 4: Breathe -->
+    <section id="scene4" class="scene">
+        <div class="content">
+            <p class="chapter">04 — THE PAUSE</p>
+            <h2>Come back to the present.</h2>
+            <p>You don't have to solve everything right now.</p>
+
+            <button id="breathCircle" class="breath-circle">
+                Begin
+            </button>
+
+            <p id="breathText" aria-live="polite">
+                Click the circle and take a moment.
+            </p>
+
+            <button id="next4" class="main-button">
+                I'm ready
+            </button>
+        </div>
+    </section>
+
+    <!-- Scene 5: Letting Go -->
+    <section id="scene5" class="scene">
+        <div class="content">
+            <p class="chapter">05 — LETTING GO</p>
+            <h2>Not everything is yours to carry.</h2>
+            <p>Click the things that are outside your control.</p>
+
+            <div id="worries">
+                <button class="worry" data-control="no">
+                    Other people's opinions
+                </button>
+
+                <button class="worry" data-control="yes">
+                    My effort
+                </button>
+
+                <button class="worry" data-control="no">
+                    The past
+                </button>
+
+                <button class="worry" data-control="yes">
+                    My choices
+                </button>
+
+                <button class="worry" data-control="no">
+                    Every future outcome
+                </button>
+
+                <button class="worry" data-control="yes">
+                    How I respond
+                </button>
+            </div>
+
+            <p id="releaseMessage" aria-live="polite">
+                Make space for what matters.
+            </p>
+
+            <button id="next5" class="main-button hidden">
+                Move forward
+            </button>
+        </div>
+    </section>
+
+    <!-- Scene 6: Here and Now -->
+    <section id="scene6" class="scene">
+        <div class="content">
+            <p class="chapter">06 — HERE &amp; NOW</p>
+            <h1>Just be here.</h1>
+
+            <p class="final-quote">
+                Not everything needs to be figured out today.
+            </p>
+
+            <p>
+                You can move forward without having all the answers.
+            </p>
+
+            <button id="restart" class="main-button">
+                Begin again
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <span>Let It Go — CCT360</span>
+        <button id="skipButton">Skip this scene</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
